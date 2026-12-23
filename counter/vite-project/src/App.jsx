@@ -4,13 +4,22 @@ import './App.css'
 function App() {
 
   const [counter, setCounter] = useState(12)
+  const [message,setMessage]= useState("")
 
   const addVal=function inc(){
-    setCounter(counter+1)
+    if(counter+1<=20){
+      setCounter(counter+1)
+      setMessage("")
+    }
+    else setMessage("You can only increase it till 20")
   }
 
   const decVal=function dec(){
-    setCounter(counter-1)
+    if(counter-1>=0){
+      setCounter(counter-1)
+      setMessage("")
+    }
+    else setMessage("You can't make counter negative")
   }
 
   return (
@@ -20,6 +29,7 @@ function App() {
       <p style={{color: "#fff"}}>{counter}</p>
       <button onClick={addVal}>add value</button>
       <button onClick={decVal}>remove value</button>
+      {message && <h3 style={{color: "red"}}>{message}</h3>}
     </>
   )
 }
